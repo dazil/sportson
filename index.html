@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sports On: what's on today and where to watch in Canada</title>
+<meta name="description" content="Today's sports and the Canadian channels showing them, in Vancouver time.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230d2533'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23fff' stroke-width='2.5'/><path d='M16 2v28' stroke='%23e0263c' stroke-width='3'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <h1>Sports On</h1>
+    <p id="clock" class="clock"></p>
+    <label class="tz">Times for <select id="tz"></select></label>
+  </div>
+  <nav class="wrap days" id="days" aria-label="Day"></nav>
+</header>
+<main class="wrap">
+  <p id="stale" class="stale" hidden></p>
+  <section id="picks" aria-label="Top picks"></section>
+  <div class="bar">
+    <div class="seg" role="group" aria-label="View">
+      <button data-view="time">By time</button><button data-view="channel">By channel</button>
+    </div>
+    <div class="chips" id="sports" role="group" aria-label="Sport"></div>
+    <div class="opts">
+      <details id="svc"><summary>My channels <span id="svcn"></span></summary>
+        <div class="pop">
+          <p>Tick what you get. Games you can't watch are hidden. Nothing ticked shows everything.</p>
+          <div id="svcs"></div><button id="svcclear" class="link">Clear all</button>
+        </div>
+      </details>
+      <label class="tog"><input type="checkbox" id="canada"> Canadian teams only</label>
+      <label class="tog"><input type="checkbox" id="scores"> Hide scores</label>
+    </div>
+  </div>
+  <section id="list" aria-live="off"></section>
+</main>
+<footer class="wrap foot" id="foot"></footer>
+<noscript><p class="wrap">This page needs JavaScript to show the schedule.</p></noscript>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
